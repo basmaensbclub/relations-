@@ -1,0 +1,390 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>خلية العلاقات والتواصل | نادي البصمة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* تغيير الألوان إلى الأسود، الوردي، والأبيض */
+    :root{
+      --white:#ffffff;
+      --beige:#FCE4EC; /* وردي فاتح جداً */
+      --light-brown:#FF80AB; /* وردي فاقع */
+      --accent:#E91E63; /* الوردي الأساسي (الفوشيا) */
+      --text:#111111; /* أسود غامق */
+      --muted:#4A4A4A; /* رمادي داكن */
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      --glass: rgba(255,255,255,0.8); /* شفافة أكثر */
+    }
+    
+    /* باقي التصميم كما هو */
+    *{box-sizing:border-box}
+    body{margin:0; font-family:'Tajawal',sans-serif; background:linear-gradient(180deg,var(--beige),var(--white)); color:var(--text); -webkit-font-smoothing:antialiased}
+    header{position:sticky; top:0; z-index:50; background:var(--white); border-bottom:1px solid rgba(0,0,0,0.06); backdrop-filter: blur(6px);}
+.navwrap{max-width:1100px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; justify-content:space-between}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{width:56px; height:56px; border-radius:10px;} 
+.brand h1{margin:0; font-size:18px}
+nav{display:flex; gap:8px; align-items:center}
+nav a{padding:8px 12px; text-decoration:none; color:var(--muted); border-radius:8px}
+nav a.active{background:rgba(233, 30, 99, 0.09); color:var(--accent); font-weight:600}
+.cta{display:flex; gap:8px}
+.btn{padding:8px 12px; border-radius:10px; text-decoration:none; border:none; cursor:pointer}
+.btn-primary{background:var(--accent); color:var(--white)}
+.container{max-width:1100px; margin:28px auto; padding:0 18px}
+
+.hero{display:block; background:var(--white); padding:22px; border-radius:14px; box-shadow:var(--shadow)} 
+.hero .text{flex:1}
+.hero h2{margin:0 0 8px 0}
+.hero p{margin:0; color:var(--muted)}
+.logoBig{width:120px; height:120px; object-fit:contain; border-radius:12px; background:var(--beige); padding:10px}
+
+section.card{background:var(--white); padding:18px; border-radius:12px; box-shadow:var(--shadow); margin-top:18px}
+
+/* members grid */
+.members-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px}
+/* تغيير بسيط في خلفية العضو لتكون أكثر تناغماً مع الوردي */
+.member{background:linear-gradient(180deg,#fff,var(--beige)); padding:12px; border-radius:12px; text-align:center}
+
+/* النمط الجديد لتوسيط الصور وضبط شكلها */
+.member img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    margin-left: auto; 
+    margin-right: auto;
+    display: block; 
+}
+
+/* --- Members Fallback Styles (Ghibli Moods) --- */
+.member .member-fallback-ghibli {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 18px; 
+    font-weight: 600;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.6); 
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden; 
+    margin-left: auto; 
+    margin-right: auto;
+}
+
+/* 🎨 الألوان المعتمدة (تم تعديلها لتناسب الثيم الوردي) */
+.member-fallback-ghibli.mood-1 { background: linear-gradient(135deg, #FFB7B2, #E91E63); color: #fff; } 
+.member-fallback-ghibli.mood-2 { background: linear-gradient(135deg, #FFC4E1, #FF80AB); color: #434343; } 
+.member-fallback-ghibli.mood-3 { background: linear-gradient(135deg, #C7C7C7, #111111); color: #fff; } 
+.member-fallback-ghibli.mood-4 { background: linear-gradient(135deg, #FFD166, #E91E63); color: #fff; } 
+.member-fallback-ghibli.mood-5 { background: linear-gradient(135deg, #FF69B4, #E91E63); color: #fff; }
+.member-fallback-ghibli.mood-6 { background: linear-gradient(135deg, #FFFFFF, #B0B0B0); color: #4A4A4A; } 
+
+/* إبراز مسؤولة العلاقات بلون وردي مميز */
+.member-highlight { 
+    border: 3px solid var(--accent); 
+    background: linear-gradient(180deg, #fff, #FFEDED); 
+}
+.member-highlight img {
+    border: 3px solid var(--accent); 
+}
+/* إبراز Fallback Highlight */
+.member-highlight .member-fallback-ghibli {
+    box-shadow: inset 0 0 0 4px var(--accent);
+}
+
+
+/* form */
+form label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+input,textarea,select{width:100%; padding:10px; border-radius:8px; border:1px solid rgba(0,0,0,0.07); margin-bottom:10px}
+textarea{min-height:120px}
+
+footer{margin:30px 0; text-align:center; color:var(--muted)}
+
+/* responsive */
+@media (max-width:880px){ .hero{flex-direction:column; align-items:flex-start} }
+
+/* small helpers */
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* New style for Contact links */
+.contact-links{display:flex; flex-direction:column; gap:12px; margin-top:18px}
+.contact-link{display:flex; align-items:center; gap:12px; padding:12px; border-radius:10px; background:var(--glass); border:1px solid rgba(0,0,0,0.05); text-decoration:none; color:var(--text); transition:background 0.2s}
+.contact-link:hover{background:var(--beige)}
+.contact-icon{width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--accent); color:var(--white); font-weight:800; font-size:18px}
+
+/* Micro-interactions for buttons and links */
+.btn, .contact-link{ transition: all 0.2s ease-out; }
+.btn:hover:not(:disabled), .contact-link:hover{ transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.btn:active{ transform: translateY(0); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+/* الكود المُحدَّث للـ Fallback Styles للوغو */
+.logo, .logoFallback{ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--light-brown), var(--accent));
+    color: var(--white);
+    font-weight: 800;
+}
+.logoFallback{
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+    font-size: 24px; 
+    padding: 10px;
+    border: 3px solid var(--beige); 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.logoFallback .abbr{
+    border: 2px solid var(--white); 
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: rgba(255,255,255,0.2);
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="navwrap">
+      <div class="brand">
+        <img src="logo_ensb_basma.png" alt="لوغو النادي" class="logo" id="logoImg" onerror="handleImageError(this, false, 'ENSB')" />
+        <div>
+          <h1>خلية العلاقات <span style="font-weight:800">والتواصل</span></h1>
+          <div style="font-size:13px;color:var(--muted)">نادي البصمة ENSB</div>
+        </div>
+      </div>
+      
+      <nav id="navbar">
+        <a href="#home" data-view="home" class="active">الرئيسية</a>
+        <a href="#mission" data-view="mission">المهام</a>
+        <a href="#team" data-view="team">فريق العمل</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#join" data-view="join">انضمّ إلينا</a>
+      </div>
+    </div>
+  </header>  
+  
+  <main class="container" id="app">
+    </main>  
+    
+  <footer>
+    <div class="container">
+      <div class="card center">© خلية العلاقات والتواصل - نادي البصمة ENSB — جميع الحقوق محفوظة</div>
+    </div>
+  </footer>  
+
+  <script>
+    // CONFIG - جميع أسماء الملفات وروابط التواصل هنا
+    const IG_HANDLE = 'mounxa'; 
+    const IG_URL = `https://www.instagram.com/mounxa?igsh=NXptdGVpMWRsMnpi`; 
+    const LOGO_SRC = 'logo_ensb_basma.png'; 
+    const JOIN_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScAKSBKJ-Z7xi2FFZk_iinxMvHDqInZ7bT9ngPQWVddMjc1iQ/viewform'; 
+
+    // **بيانات الأعضاء (تم حذف اكرام حدوش، محمد بوكرامة، وتناي صابر أنيس)**
+    const members = [
+      {name:'لعليوي منى سيرين', role:'مسؤولة الخلية', img:'mona_alaoui.jpg', contact: IG_URL, highlight: true},
+      {name:'الشيكر معاذ', role:'رئيس النادي', img:'moath_chaker.jpg', highlight: false},
+      {name:'حاكمي علي', role:'نائب رئيس النادي', img:'ali_hakimi.jpg', highlight: false},
+      {name:'بساسي سفيان', role:'الأمين العام', img:'soufiane_bassasi.jpg', highlight: false},
+    ];
+
+    // دالة التعامل مع عدم توفر الصورة للوغو
+    function handleImageError(imgEl, isBig = false, abbr = 'ENSB'){ 
+        const parent = imgEl.parentElement;
+        imgEl.removeAttribute('src'); 
+
+        const fallback = document.createElement('div');
+        fallback.classList.add(isBig ? 'logoFallback' : 'logo');
+        fallback.innerHTML = `<span class="abbr">${abbr}</span>`;
+
+        imgEl.style.display = 'none';
+        parent.insertBefore(fallback, imgEl);
+    }
+    
+    // دالة لتوليد كود الـ Fallback
+    function createMemberFallback(name, moodClass) {
+        const initial = name.split(' ')[0][0] || '?'; 
+        return `<div class="member-fallback-ghibli ${moodClass}">${initial}</div>`;
+    }
+
+    // دالة مساعدة لتوليد كود صورة العضو 
+    function getMemberImageHTML(member, moodClass) {
+        return `<img src="${member.img}" alt="صورة ${member.name}" loading="lazy" data-name="${member.name}" data-mood="${moodClass}"/>`;
+    }
+
+    const getRandomMood = () => `mood-${Math.floor(Math.random() * 6) + 1}`; 
+
+    // simple SPA router by hash
+    const app = document.getElementById('app');
+    const navbar = document.getElementById('navbar');
+
+    function setActive(view){
+      [...navbar.querySelectorAll('a')].forEach(a=>a.classList.toggle('active', a.dataset.view===view));
+    }
+
+    function renderHome(){
+      setActive('home');
+      document.title = 'الرئيسية — خلية العلاقات والتواصل';
+      app.innerHTML = `
+        <section class="hero">
+          <div class="text">
+            <h2>الوجه الإعلامي لنادي البصمة</h2>
+            <p class="muted">خلية العلاقات والتواصل هي الجسر الفعّال بين النادي والمجتمع الجامعي والخارجي. مهمتنا هي بناء شراكات قوية، وتعزيز حضور النادي إعلامياً، وتوثيق جميع إنجازاته.</p>
+            <p style="margin-top:12px">تصفّح الموقع لمعرفة المهام وفريق العمل. انضم إلينا اليوم لتصنع الفرق في مجال التواصل!.</p>
+            <div style="margin-top:16px;">
+                <div style="font-size:16px; font-weight:600;">تواصل مباشرة مع: <a href="${IG_URL}" target="_blank" style="color:var(--accent); text-decoration:none;">مسؤولة العلاقات</a></div>
+            </div>
+          </div>
+          </section>
+
+        <section class="card">
+          <h3>رسالتنا</h3>
+          <p class="muted">نسعى لتكون بصمة مركزاً للتفاعل الإيجابي، بتنظيم فعاليات تواصلية، وبناء شبكة علاقات قوية تخدم أهداف النادي الأكاديمية والثقافية.</p>
+        </section>
+      `;
+    }
+
+    function renderMission(){
+      setActive('mission');
+      document.title = 'مهام الخلية — خلية العلاقات والتواصل';
+      app.innerHTML = `
+        <section class="card">
+          <h3>المهام الرئيسية لخلية العلاقات</h3>
+          <ol>
+            <li>إدارة الشراكات والعلاقات الخارجية مع الهيئات والمؤسسات.</li>
+            <li>صياغة ونشر البيانات الصحفية والإعلانات الخاصة بفعاليات النادي.</li>
+            <li>تغطية شاملة لجميع أنشطة النادي (صور، فيديوهات، تقارير).</li>
+            <li>إدارة منصات التواصل الاجتماعي الخاصة بالنادي (بشكل أساسي).</li>
+            <li>تسهيل التواصل الداخلي بين مختلف خلايا النادي وأعضائه.</li>
+          </ol>
+        </section>
+      `;
+    }
+
+    // دالة عرض فريق العمل - تم تحديثها لدمج الـ Fallback Handler وإبراز منى
+    function renderTeam(){
+      setActive('team');
+      document.title = 'فريق عمل الخلية — خلية العلاقات والتواصل';
+      
+      const list = members.map(m=>{
+        const moodClass = getRandomMood(); 
+        
+        // توليد كود الصورة مع الـ Fallback
+        const imageContent = getMemberImageHTML(m, moodClass); 
+        
+        // إبراز مسؤولة الخلية
+        const highlightClass = m.highlight ? 'member-highlight' : '';
+        
+        // إضافة رابط تواصل مباشر لمسؤولة العلاقات فقط
+        const contactLink = m.contact 
+            ? `<a class="btn btn-primary" href="${m.contact}" target="_blank" style="display:block; margin-top:8px; font-size:14px; padding:6px 10px;">تواصل (إنستغرام)</a>`
+            : '';
+            
+        return `
+          <div class="member ${highlightClass}">
+            ${imageContent} 
+            <h4>${m.name}</h4>
+            <p>${m.role}</p>
+            ${contactLink}
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <section class="card">
+          <h3>فريق الإشراف والتنفيذ</h3>
+          <p class="muted">هيكل الفريق يضم مسؤولة الخلية وأعضاء الإدارة العليا الذين تدور حولهم أنشطة التواصل.</p> 
+          <div class="members-grid" style="margin-top:12px">${list}</div>
+        </section>
+      `;
+      
+      // نضيف مستمع حدث (Event Listener) للتعامل مع الصور بعد تحميلها إلى الـ DOM
+      document.querySelectorAll('.members-grid img').forEach(img => {
+          img.onerror = function() {
+              const name = this.dataset.name;
+              const mood = this.dataset.mood;
+              
+              // 1. إنشاء الـ Fallback HTML
+              const fallbackHTML = createMemberFallback(name, mood);
+              
+              // 2. استبدال وسم الصورة بالكامل بالـ Fallback HTML النظيف
+              this.outerHTML = fallbackHTML;
+              
+              // منع محاولات تحميل أخرى فاشلة
+              this.onerror = null; 
+          };
+      });
+    }
+
+    function renderJoin(){
+      setActive('join');
+      document.title = 'انضم إلى الخلية — خلية العلاقات والتواصل';
+      app.innerHTML = `
+        <section class="card center">
+          <h3 style="margin-bottom:8px">هل لديك شغف بالتواصل؟</h3>
+          <p class="muted" style="max-width:450px; margin:0 auto 20px;">
+            نرحب بالطلاب المتحمسين للانضمام إلى فريق العلاقات والتنفيذ. انضم إلينا لتطوير مهاراتك في بناء الشراكات والتغطية الإعلامية.
+          </p>
+
+          <a class="btn btn-primary" href="${JOIN_FORM_URL}" target="_blank" style="display:inline-block; font-size:18px; padding:12px 24px;">
+            سجّل طلبك الآن لخلية العلاقات
+          </a>
+
+          <div style="margin-top:16px;">
+            <div class="muted" style="font-size:14px;">
+                سيتم توجيهك إلى صفحة خارجية (Google Forms).
+            </div>
+          </div>
+        </section>
+      `;
+    }
+    
+    // خريطة لتوجيه الـ Router
+    const viewsMap = {
+      'home': renderHome,
+      'mission': renderMission,
+      'team': renderTeam,
+      'join': renderJoin 
+    };
+
+    function router(){
+      const hash = location.hash.replace('#','') || 'home';
+      const renderFunction = viewsMap[hash];
+      
+      if(renderFunction) {
+        renderFunction();
+      } else {
+        renderHome();
+      }
+    }
+    
+    window.addEventListener('hashchange', router);
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const img = document.getElementById('logoImg'); 
+      if(img) img.src = LOGO_SRC; 
+
+      [...document.querySelectorAll('a[href^="#"]')].forEach(a=>a.addEventListener('click', (e)=>{ 
+          if(a.getAttribute('href').length > 1) {
+              e.preventDefault(); 
+              location.hash = a.getAttribute('href').substring(1); 
+          }
+      }));
+      
+      router();
+    });
+
+  </script>
+</body>
+</html>
